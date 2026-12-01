@@ -572,7 +572,9 @@ logger.info("🐛 Регистрация хендлера /bugreport...")
 register_bugreport_handlers(
     dp=dp,
     bot=bot,
-    jira_config=JIRA_CONFIG,
+    # /bugreport заводит подзадачи под отдельной родительской задачей (ITDEV-1156),
+    # общий JIRA_PARENT_KEY остаётся для /jira и хэштегов.
+    jira_config={**JIRA_CONFIG, 'parent': os.getenv('BUGREPORT_PARENT_KEY', 'ITDEV-1156')},
     create_jira_issue_func=create_jira_issue,
 )
 

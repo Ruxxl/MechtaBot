@@ -54,7 +54,7 @@ def register_bugreport_handlers(dp, bot: Bot, jira_config: dict, create_jira_iss
     /bugreport — команда, отправляемая ОТВЕТОМ на сообщение с багом (текст
     и/или фото). Достает текст/фото из исходного сообщения, прогоняет текст
     через Gemini для аккуратного заголовка и описания, создает подзадачу в
-    родительской задаче jira_config['parent'] (та же логика, что и /jira,
+    родительской задаче jira_config['parent'] (в main.py это ITDEV-1156; та же логика, что и /jira,
     см. handlers/jira_fsm.py::create_jira_issue) и отвечает ссылкой на задачу.
 
     create_jira_issue_func передается снаружи (main.py), чтобы не плодить
